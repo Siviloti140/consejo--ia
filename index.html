@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>CONSEJO IA</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--panel2:#1a2940;--line:#263750;--txt:#edf3fb;--muted:#9aabc1;--accent:#78a9ff;--good:#62d6a5}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101d31,#080e18 65%);color:var(--txt);font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:calc(18px + env(safe-area-inset-top)) 18px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#0b1220ee;backdrop-filter:blur(14px);z-index:5;border-bottom:1px solid var(--line)}
+.brand{font-size:21px;font-weight:800;letter-spacing:.08em}.sub{font-size:11px;color:var(--muted);letter-spacing:.12em}.pill{border:1px solid #315078;color:#b9d4ff;padding:6px 10px;border-radius:20px;font-size:11px}
+main{max-width:760px;margin:auto;padding:18px 16px 100px}.hero{padding:20px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,#192b46,#101b2c);margin-bottom:18px}
+h1{font-size:25px;margin:0 0 7px}.muted{color:var(--muted);font-size:13px;line-height:1.5}.section{font-size:14px;font-weight:750;margin:22px 0 10px;display:flex;justify-content:space-between;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}.tile{min-height:105px;text-align:left;color:var(--txt);cursor:pointer}.tile .ico{font-size:23px}.tile b{display:block;margin:7px 0 3px}.tile small{color:var(--muted)}
+button,textarea,input{font:inherit}button{cursor:pointer}.primary{background:var(--accent);color:#071326;border:0;border-radius:12px;padding:12px 15px;font-weight:750}.secondary{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:11px;padding:10px 12px}.wide{width:100%}
+textarea,input{width:100%;background:#0b1422;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:13px;outline:none}textarea{min-height:108px;resize:vertical}
+.row{display:flex;gap:9px;align-items:center}.between{justify-content:space-between}.agents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.agent{display:flex;gap:9px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px}.agent input{width:auto;accent-color:var(--accent)}.agent span small{display:block;color:var(--muted);font-size:11px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0b1220f2;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:6}
+nav button{background:none;border:0;color:var(--muted);font-size:11px;display:grid;gap:3px;justify-items:center}nav button.active{color:var(--accent)}nav span{font-size:19px}
+.view{display:none}.view.active{display:block}.note{font-size:12px;color:var(--muted);line-height:1.5}.status{background:#102b27;border:1px solid #245b4b;color:#a8f0d2;border-radius:12px;padding:11px;font-size:12px}
+.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.tag{font-size:10px;color:#b8d2ff;background:#1a3150;padding:4px 8px;border-radius:12px}
+.modal{position:fixed;inset:0;background:#0009;display:none;align-items:end;z-index:10}.modal.open{display:flex}.sheet{background:var(--panel);border-radius:20px 20px 0 0;padding:22px;width:100%;max-width:760px;margin:auto;border:1px solid var(--line)}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}.agents{grid-template-columns:repeat(3,1fr)}.modal{align-items:center}.sheet{border-radius:20px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">CONSEJO IA</div><div class="sub">TU INTELIGENCIA COLECTIVA</div></div><div class="pill">● PERSONAL</div></header>
+<main>
+<section id="home" class="view active">
+ <div class="hero"><div class="sub">CENTRO DE MANDO · VERSIÓN 0.1</div><h1>¿Qué hacemos hoy?</h1><div class="muted">Un espacio para pensar, organizar y trabajar con tus herramientas de inteligencia artificial.</div></div>
+ <div class="section">Accesos principales</div>
+ <div class="grid">
+  <button class="tile" data-go="assistant"><div class="ico">💬</div><b>Asistente personal</b><small>Ideas, consultas y decisiones</small></button>
+  <button class="tile" data-go="council"><div class="ico">🧠</div><b>Consejo de IA</b><small>Reúne especialistas</small></button>
+  <button class="tile" data-go="projects"><div class="ico">📁</div><b>Mis proyectos</b><small>Objetivos y seguimiento</small></button>
+  <button class="tile" data-go="memory"><div class="ico">🔐</div><b>Memoria autorizada</b><small>Solo guardamos con permiso</small></button>
+  <button class="tile" data-go="settings"><div class="ico">⚙️</div><b>Conexiones</b><small>Servicios y configuración</small></button>
+  <button class="tile" data-go="assistant"><div class="ico">🎙️</div><b>Preparar una tarea</b><small>Dicta o escribe tu petición</small></button>
+ </div>
+ <div class="section">Reglas del Consejo</div>
+ <div class="status">✓ Entorno personal separado del profesional<br>✓ Memoria manual y bajo tu control<br>✓ Acciones externas requieren autorización<br>✓ Sin conexiones ni gastos ocultos</div>
+</section>
+<section id="assistant" class="view">
+ <div class="section">Asistente personal <span class="tag">MODO PERSONAL</span></div>
+ <div class="card"><p class="muted">Cuéntame qué necesitas. En esta versión podemos preparar y organizar la petición; la conexión con modelos reales se añadirá en una fase posterior.</p>
+ <textarea id="prompt" placeholder="Por ejemplo: ayúdame a organizar la semana, comparar dos opciones o preparar un viaje..."></textarea>
+ <div class="row between" style="margin-top:10px"><span class="note">No introduzcas datos sensibles todavía.</span><button class="primary" id="prepare">Preparar consulta</button></div></div>
+ <div id="prepared" class="card" style="display:none;margin-top:12px"></div>
+</section>
+<section id="council" class="view">
+ <div class="section">Sala de reuniones</div>
+ <p class="muted">Selecciona quién debería participar. La selección configura el flujo de trabajo; todavía no invoca las aplicaciones externas.</p>
+ <div class="agents" id="agents"></div>
+ <div class="section">Instrucción común</div><textarea id="councilPrompt" placeholder="¿Qué quieres que analice el Consejo?"></textarea>
+ <label class="row" style="margin:14px 0;font-size:13px"><input type="checkbox" id="critical" checked style="width:auto"> Revisión crítica y búsqueda de contradicciones</label>
+ <button class="primary wide" id="councilPrepare">Preparar reunión</button><div id="councilResult" style="margin-top:12px"></div>
+</section>
+<section id="projects" class="view">
+ <div class="section">Mis proyectos <span class="tag">GUARDADO EN ESTE DISPOSITIVO</span></div>
+ <div class="card"><input id="projectName" placeholder="Nombre del proyecto"><button class="primary wide" id="addProject" style="margin-top:10px">Añadir proyecto</button></div>
+ <div id="projectList" class="card" style="margin-top:12px"><p class="muted">Todavía no tienes proyectos guardados.</p></div>
+ <p class="note">Los proyectos de esta demo se guardan localmente en el navegador. No se sincronizan entre dispositivos.</p>
+</section>
+<section id="memory" class="view">
+ <div class="section">Memoria autorizada <span class="tag">CONTROL MANUAL</span></div>
+ <div class="card"><p class="muted">Añade únicamente información que quieras conservar para futuras sesiones en este dispositivo.</p><textarea id="memoryText" placeholder="Ej.: Prefiero que los planes de viaje incluyan alternativas económicas."></textarea><button class="primary wide" id="saveMemory" style="margin-top:10px">Autorizar y guardar</button></div>
+ <div class="section">Información guardada</div><div id="memoryList" class="card"><p class="muted">No hay recuerdos autorizados.</p></div>
+ <p class="note">Puedes borrar cualquier elemento. Esta memoria local no se comparte automáticamente con ningún proveedor de IA.</p>
+</section>
+<section id="settings" class="view">
+ <div class="section">Conexiones y seguridad</div>
+ <div class="status">Prototipo sin conexiones externas. No se almacenan claves API ni contraseñas.</div>
+ <div class="item"><b>ChatGPT</b><div class="muted">Pendiente: integración oficial mediante API y clave protegida en servidor.</div></div>
+ <div class="item"><b>Copilot</b><div class="muted">Pendiente: verificar licencias y permisos Microsoft.</div></div>
+ <div class="item"><b>Meta AI / modelos Meta</b><div class="muted">Pendiente: distinguir app Meta AI de acceso a modelos por API.</div></div>
+ <div class="item"><b>Muse</b><div class="muted">Pendiente: verificar capacidades de integración y permisos.</div></div>
+ <div class="item"><b>HONOR AI</b><div class="muted">Asistencia del dispositivo; integración externa por confirmar.</div></div>
+ <div class="section">Preferencias</div>
+ <div class="card"><b>Ámbito activo</b><p class="muted">PERSONAL. El entorno profesional se diseñará como espacio separado, con credenciales y almacenamiento independientes.</p><b>Acciones externas</b><p class="muted">Requieren confirmación explícita antes de ejecutarse.</p><button class="secondary wide" id="clearLocal">Borrar datos locales de esta demo</button></div>
+</section>
+</main>
+<nav>
+ <button class="active" data-go="home"><span>⌂</span>Inicio</button><button data-go="assistant"><span>✦</span>Asistente</button><button data-go="council"><span>◎</span>Consejo</button><button data-go="projects"><span>▣</span>Proyectos</button><button data-go="settings"><span>⚙</span>Ajustes</button>
+</nav>
+<div class="modal" id="modal"><div class="sheet"><h3 id="modalTitle">Aviso</h3><p id="modalText" class="muted"></p><button class="primary wide" id="modalClose">Entendido</button></div></div>
+<script>
+const names=[["HONOR AI","Asistencia del teléfono"],["ChatGPT","Coordinación y razonamiento"],["Copilot","Productividad"],["Meta AI","Creatividad y segunda opinión"],["Muse","Agente y tareas"]];
+const selected=new Set(["HONOR AI","ChatGPT","Copilot","Meta AI","Muse"]);
+const $=id=>document.getElementById(id);
+function show(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.go===id));window.scrollTo(0,0)}
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.go)));
+function modal(t,m){$("modalTitle").textContent=t;$("modalText").textContent=m;$("modal").classList.add("open")}
+$("modalClose").onclick=()=>$("modal").classList.remove("open");
+$("agents").innerHTML=names.map(([n,r])=>`<label class="agent"><input type="checkbox" value="${n}" checked><span><b>${n}</b><small>${r}</small></span></label>`).join("");
+$("prepare").onclick=()=>{let p=$("prompt").value.trim();if(!p)return modal("Falta tu instrucción","Escribe primero qué necesitas.");$("prepared").style.display="block";$("prepared").innerHTML="<b>Consulta preparada</b><p class='muted'></p><div class='note'>Estado: borrador local. Aún no se ha enviado a ninguna IA.</div>";$("prepared").querySelector("p").textContent=p;};
+$("councilPrepare").onclick=()=>{let p=$("councilPrompt").value.trim();if(!p)return modal("Falta la instrucción","Escribe qué quieres que analice el Consejo.");let chosen=[...$("agents").querySelectorAll("input:checked")].map(x=>x.value);if(!chosen.length)return modal("Sin especialistas","Selecciona al menos una IA.");$("councilResult").innerHTML="<div class='card'><b>Reunión preparada</b><p class='muted'></p><p class='note'></p><p class='note'>Revisión crítica: "+($("critical").checked?"activada":"desactivada")+"</p><div class='status'>Borrador local. No se han enviado datos a proveedores externos.</div></div>";$("councilResult").querySelector("p").textContent=p;$("councilResult").querySelectorAll("p")[1].textContent="Participantes: "+chosen.join(", ");};
+function get(k){try{return JSON.parse(localStorage.getItem(k)||"[]")}catch{return []}}function put(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function renderProjects(){let a=get("cia_projects");$("projectList").innerHTML=a.length?a.map((x,i)=>`<div class="item row between"><span>${escapeHtml(x)}</span><button class="secondary" data-del-project="${i}">Eliminar</button></div>`).join(""):"<p class='muted'>Todavía no tienes proyectos guardados.</p>";document.querySelectorAll("[data-del-project]").forEach(b=>b.onclick=()=>{let a=get("cia_projects");a.splice(+b.dataset.delProject,1);put("cia_projects",a);renderProjects()})}
+function renderMemory(){let a=get("cia_memory");$("memoryList").innerHTML=a.length?a.map((x,i)=>`<div class="item"><div>${escapeHtml(x)}</div><button class="secondary" data-del-memory="${i}" style="margin-top:8px">Borrar</button></div>`).join(""):"<p class='muted'>No hay recuerdos autorizados.</p>";document.querySelectorAll("[data-del-memory]").forEach(b=>b.onclick=()=>{let a=get("cia_memory");a.splice(+b.dataset.delMemory,1);put("cia_memory",a);renderMemory()})}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("addProject").onclick=()=>{let v=$("projectName").value.trim();if(!v)return;let a=get("cia_projects");a.push(v);put("cia_projects",a);$("projectName").value="";renderProjects()};
+$("saveMemory").onclick=()=>{let v=$("memoryText").value.trim();if(!v)return modal("Memoria vacía","Escribe qué deseas guardar.");let a=get("cia_memory");a.push(v);put("cia_memory",a);$("memoryText").value="";renderMemory();modal("Guardado en este dispositivo","Has autorizado guardar este elemento en la memoria local de la demo.")};
+$("clearLocal").onclick=()=>{if(!confirm("¿Borrar todos los proyectos y recuerdos guardados en este dispositivo? No se puede deshacer."))return;try{localStorage.removeItem("cia_projects");localStorage.removeItem("cia_memory")}catch{}renderProjects();renderMemory();modal("Datos borrados","Se han eliminado los proyectos y la memoria local de esta demo.")};
+renderProjects();renderMemory();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
